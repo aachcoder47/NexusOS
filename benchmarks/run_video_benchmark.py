@@ -77,11 +77,15 @@ class BenchmarkFrameRenderer:
     HEIGHT = 1080
 
     def __init__(self) -> None:
-        # Ensure QGuiApplication exists for offscreen QPainter font rendering
+        # Ensure QGuiApplication exists using native Windows font backend (no window created)
         if QtWidgets.QApplication.instance() is None:
-            self._app = QtWidgets.QApplication(["nexus_benchmark_renderer", "-platform", "offscreen"])
+            self._app = QtWidgets.QApplication(["nexus_benchmark_renderer"])
         else:
             self._app = QtWidgets.QApplication.instance()
+
+        QtGui.QFontDatabase.addApplicationFont("C:/Windows/Fonts/segoeuib.ttf")
+        QtGui.QFontDatabase.addApplicationFont("C:/Windows/Fonts/segoeui.ttf")
+        QtGui.QFontDatabase.addApplicationFont("C:/Windows/Fonts/CascadiaMono.ttf")
 
         self.font_title = QtGui.QFont("Segoe UI", 14, QtGui.QFont.Bold)
         self.font_sub = QtGui.QFont("Cascadia Mono", 10, QtGui.QFont.DemiBold)

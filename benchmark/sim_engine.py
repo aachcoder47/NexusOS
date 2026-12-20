@@ -831,11 +831,10 @@ class NexusEdgeFleet:
             return (phase == 0) if direction_east else (phase == 1)
 
     def _pick_open_aisle(self, direction_east: bool, t: float, preferred: int = 0) -> int:
-        if self._aisle_allows_direction(preferred, direction_east, t):
-            return preferred
-        for a in range(3):
-            if self._aisle_allows_direction(a, direction_east, t):
-                return a
+        for offset in range(3):
+            cand = (preferred + offset) % 3
+            if self._aisle_allows_direction(cand, direction_east, t):
+                return cand
         return 0 if direction_east else 1
 
     def step(self, t: float, dt: float, wifi: WifiSample) -> FleetSnapshot:
@@ -973,12 +972,11 @@ class NexusEdgeFleet:
                 dx = rb.x - ra.x
                 dy = rb.y - ra.y
                 dist = math.hypot(dx, dy)
-                guard = ra.spec.radius_m + rb.spec.radius_m + 0.14
+                guard = ra.spec.radius_m + rb.spec.radius_m + 0.48
                 if dist < guard and dist > 1e-5:
                     # Smooth slot spacing without ever colliding or stopping
                     nx, ny = dx / dist, dy / dist
                     push = (guard - dist) * 0.5
-                    # Push perpendicular if in open area, or separate along path
                     ra.x -= nx * push
                     ra.y -= ny * push
                     rb.x += nx * push
