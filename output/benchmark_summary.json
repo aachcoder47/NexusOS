@@ -3,9 +3,9 @@
   "duration_s": 90.0,
   "fps": 30,
   "total_frames": 2700,
-  "render_wall_time_s": 161.76,
+  "render_wall_time_s": 147.06,
   "c_abi_bridge_used": true,
-  "c_abi_p99_tick_us": 1164.1,
+  "c_abi_p99_tick_us": 140.8,
   "left_baseline": {
     "deliveries": 0,
     "throughput_pct": 0.0,
