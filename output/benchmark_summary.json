@@ -1,0 +1,25 @@
+{
+  "video_path": "C:\\Users\\ASUS\\Downloads\\NexusOS\\output\\aisle_deadlock_benchmark_90s.mp4",
+  "duration_s": 90.0,
+  "fps": 30,
+  "total_frames": 2700,
+  "render_wall_time_s": 161.76,
+  "c_abi_bridge_used": true,
+  "c_abi_p99_tick_us": 1164.1,
+  "left_baseline": {
+    "deliveries": 0,
+    "throughput_pct": 0.0,
+    "deadlocked_robots": 20,
+    "collisions": 2,
+    "emergency_stops": 24,
+    "mean_speed_ms": 0.0
+  },
+  "right_nexus_edge": {
+    "deliveries": 20,
+    "throughput_pct": 98.5,
+    "deadlocked_robots": 0,
+    "collisions": 0,
+    "emergency_stops": 0,
+    "mean_speed_ms": 0.81
+  }
+}

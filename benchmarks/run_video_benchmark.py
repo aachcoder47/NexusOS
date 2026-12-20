@@ -151,12 +151,12 @@ class BenchmarkFrameRenderer:
         p.setPen(COL_CYAN)
         p.drawText(18, 35, "NEXUSOS INDUSTRIAL")
         p.setPen(COL_TEXT)
-        p.drawText(238, 35, "//  AISLE DEADLOCK BENCHMARK (20 MIXED-VENDOR AMRs)")
+        p.drawText(278, 35, "//  AISLE DEADLOCK BENCHMARK (20 MIXED-VENDOR AMRs)")
 
         # Wi-Fi link pill in center-right
         is_storm = frame.time_s >= 8.0
         pill_col = COL_RED if frame.wifi.blackout else (COL_AMBER if is_storm else COL_EMERALD)
-        pill_rect = QtCore.QRectF(1030, 12, 540, 32)
+        pill_rect = QtCore.QRectF(970, 12, 605, 32)
         p.setBrush(_qcolor(pill_col.name(), 30))
         p.setPen(QtGui.QPen(pill_col, 1.4))
         p.drawRoundedRect(pill_rect, 6, 6)
@@ -442,7 +442,7 @@ class BenchmarkFrameRenderer:
             p.drawRoundedRect(QtCore.QRectF(lx, ly + 2, 10, 10), 2, 2)
             p.setPen(COL_MUTED)
             p.drawText(QtCore.QPointF(lx + 14, ly + 11), v.vendor)
-            lx += 112
+            lx += 132
 
     def _draw_kpi_strip(
         self,
