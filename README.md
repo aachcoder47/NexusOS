@@ -273,7 +273,6 @@ python -m pytest tests/ -v
 
 ## 👥 Contributing & Community
 
-- **Website**: [nexusos.io](https://nexusos.io)
 - **Documentation**: [USERGUIDE.md](USERGUIDE.md)
 - **Contributing Guide**: [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Bug Tracker**: [GitHub Issues](https://github.com/nexusos-robotics/NexusOS/issues)
